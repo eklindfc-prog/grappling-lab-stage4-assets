@@ -1,0 +1,320 @@
+{
+  "v32": [
+    {
+      "clip": "4607",
+      "n": 19,
+      "upperAvgMM": 106.68801928674016,
+      "upperMaxMM": 225.08360514776808,
+      "overallMaxMM": 225.08360514776808,
+      "forearmMaxMM": 187.52588975626452,
+      "extremityMaxMM": 0.0018792049580914547,
+      "unreachable": 0,
+      "angleMax": 74.61292502151676,
+      "crossMax": 610,
+      "crossSum": 9644,
+      "selfMax": [
+        711,
+        352
+      ]
+    },
+    {
+      "clip": "4626",
+      "n": 37,
+      "upperAvgMM": 106.74995594450527,
+      "upperMaxMM": 208.30714376562526,
+      "overallMaxMM": 208.30714376562526,
+      "forearmMaxMM": 150.70016853859656,
+      "extremityMaxMM": 0.001490786520832087,
+      "unreachable": 0,
+      "angleMax": 63.90355040296278,
+      "crossMax": 722,
+      "crossSum": 18402,
+      "selfMax": [
+        406,
+        495
+      ]
+    },
+    {
+      "clip": "4679",
+      "n": 13,
+      "upperAvgMM": 106.98637442193258,
+      "upperMaxMM": 186.92480836669756,
+      "overallMaxMM": 186.92480836669756,
+      "forearmMaxMM": 150.70016853859656,
+      "extremityMaxMM": 0.0013918035541576883,
+      "unreachable": 0,
+      "angleMax": 74.39310221326907,
+      "crossMax": 475,
+      "crossSum": 4397,
+      "selfMax": [
+        349,
+        430
+      ]
+    }
+  ],
+  "v32-torso-15": [
+    {
+      "clip": "4607",
+      "n": 19,
+      "upperAvgMM": 73.08544555726174,
+      "upperMaxMM": 174.55446847089613,
+      "overallMaxMM": 174.55446847089613,
+      "forearmMaxMM": 124.60926479675538,
+      "extremityMaxMM": 0.0018792049580914547,
+      "unreachable": 0,
+      "angleMax": 60.552283935750175,
+      "crossMax": 773,
+      "crossSum": 11452,
+      "selfMax": [
+        516,
+        293
+      ]
+    },
+    {
+      "clip": "4626",
+      "n": 37,
+      "upperAvgMM": 76.16478727112649,
+      "upperMaxMM": 198.20862812530345,
+      "overallMaxMM": 198.20862812530345,
+      "forearmMaxMM": 124.60808297387324,
+      "extremityMaxMM": 0.0015205026887445566,
+      "unreachable": 0,
+      "angleMax": 63.90355040296278,
+      "crossMax": 853,
+      "crossSum": 17592,
+      "selfMax": [
+        402,
+        451
+      ]
+    },
+    {
+      "clip": "4679",
+      "n": 13,
+      "upperAvgMM": 71.94309127144268,
+      "upperMaxMM": 160.27822770510437,
+      "overallMaxMM": 160.27822770510437,
+      "forearmMaxMM": 124.60808297387324,
+      "extremityMaxMM": 0.0013918035541576883,
+      "unreachable": 0,
+      "angleMax": 66.73807890851808,
+      "crossMax": 578,
+      "crossSum": 4818,
+      "selfMax": [
+        293,
+        397
+      ]
+    }
+  ],
+  "v32-torso-30": [
+    {
+      "clip": "4607",
+      "n": 19,
+      "upperAvgMM": 68.53179262574174,
+      "upperMaxMM": 163.74492580555633,
+      "overallMaxMM": 163.74492580555633,
+      "forearmMaxMM": 121.53209576192299,
+      "extremityMaxMM": 0.0018792049580914547,
+      "unreachable": 0,
+      "angleMax": 60.552283935750175,
+      "crossMax": 696,
+      "crossSum": 10744,
+      "selfMax": [
+        464,
+        286
+      ]
+    },
+    {
+      "clip": "4626",
+      "n": 37,
+      "upperAvgMM": 72.1385512122154,
+      "upperMaxMM": 190.65735333052237,
+      "overallMaxMM": 190.65735333052237,
+      "forearmMaxMM": 121.53181892915619,
+      "extremityMaxMM": 0.0015874458168057832,
+      "unreachable": 0,
+      "angleMax": 63.90355040296278,
+      "crossMax": 825,
+      "crossSum": 17706,
+      "selfMax": [
+        408,
+        469
+      ]
+    },
+    {
+      "clip": "4679",
+      "n": 13,
+      "upperAvgMM": 67.07583018056597,
+      "upperMaxMM": 159.6587087085222,
+      "overallMaxMM": 159.6587087085222,
+      "forearmMaxMM": 121.53181892915619,
+      "extremityMaxMM": 0.0013918035541576883,
+      "unreachable": 0,
+      "angleMax": 66.73807890851808,
+      "crossMax": 619,
+      "crossSum": 4820,
+      "selfMax": [
+        281,
+        385
+      ]
+    }
+  ],
+  "v32-torso-50": [
+    {
+      "clip": "4607",
+      "n": 19,
+      "upperAvgMM": 65.737942843795,
+      "upperMaxMM": 147.92072223142827,
+      "overallMaxMM": 147.92072223142827,
+      "forearmMaxMM": 114.58348307861672,
+      "extremityMaxMM": 0.0018792049580914547,
+      "unreachable": 0,
+      "angleMax": 60.552283935750175,
+      "crossMax": 644,
+      "crossSum": 10571,
+      "selfMax": [
+        444,
+        315
+      ]
+    },
+    {
+      "clip": "4626",
+      "n": 37,
+      "upperAvgMM": 69.44542418109467,
+      "upperMaxMM": 176.56539206093183,
+      "overallMaxMM": 176.56539206093183,
+      "forearmMaxMM": 114.58388540873683,
+      "extremityMaxMM": 0.001490786520832087,
+      "unreachable": 0,
+      "angleMax": 63.90355040296278,
+      "crossMax": 829,
+      "crossSum": 17797,
+      "selfMax": [
+        426,
+        471
+      ]
+    },
+    {
+      "clip": "4679",
+      "n": 13,
+      "upperAvgMM": 64.48556136235844,
+      "upperMaxMM": 158.43594070513487,
+      "overallMaxMM": 158.43594070513487,
+      "forearmMaxMM": 114.58388540873683,
+      "extremityMaxMM": 0.0013918035541576883,
+      "unreachable": 0,
+      "angleMax": 66.73807890851808,
+      "crossMax": 634,
+      "crossSum": 4889,
+      "selfMax": [
+        282,
+        406
+      ]
+    }
+  ],
+  "v32-torso-75": [
+    {
+      "clip": "4607",
+      "n": 19,
+      "upperAvgMM": 62.484484130689886,
+      "upperMaxMM": 143.80624478343904,
+      "overallMaxMM": 143.80624478343904,
+      "forearmMaxMM": 105.3949548809754,
+      "extremityMaxMM": 0.0018792049580914547,
+      "unreachable": 0,
+      "angleMax": 60.552283935750175,
+      "crossMax": 716,
+      "crossSum": 10681,
+      "selfMax": [
+        447,
+        337
+      ]
+    },
+    {
+      "clip": "4626",
+      "n": 37,
+      "upperAvgMM": 66.18916849028555,
+      "upperMaxMM": 167.67041296910722,
+      "overallMaxMM": 167.67041296910722,
+      "forearmMaxMM": 105.39554112592695,
+      "extremityMaxMM": 0.001490786520832087,
+      "unreachable": 0,
+      "angleMax": 63.90355040296278,
+      "crossMax": 831,
+      "crossSum": 18065,
+      "selfMax": [
+        432,
+        468
+      ]
+    },
+    {
+      "clip": "4679",
+      "n": 13,
+      "upperAvgMM": 61.48903137584876,
+      "upperMaxMM": 156.8354208779318,
+      "overallMaxMM": 156.8354208779318,
+      "forearmMaxMM": 105.39554112592695,
+      "extremityMaxMM": 0.0013918035541576883,
+      "unreachable": 0,
+      "angleMax": 66.73807890851808,
+      "crossMax": 672,
+      "crossSum": 5164,
+      "selfMax": [
+        315,
+        374
+      ]
+    }
+  ],
+  "v32-torso-trial": [
+    {
+      "clip": "4607",
+      "n": 19,
+      "upperAvgMM": 59.66687190026382,
+      "upperMaxMM": 143.96365232313357,
+      "overallMaxMM": 143.96365232313357,
+      "forearmMaxMM": 102.76841173794945,
+      "extremityMaxMM": 0.0018792049580914547,
+      "unreachable": 0,
+      "angleMax": 60.552283935750175,
+      "crossMax": 657,
+      "crossSum": 10897,
+      "selfMax": [
+        439,
+        337
+      ]
+    },
+    {
+      "clip": "4626",
+      "n": 37,
+      "upperAvgMM": 63.19370751423952,
+      "upperMaxMM": 167.2135804448088,
+      "overallMaxMM": 167.2135804448088,
+      "forearmMaxMM": 97.53620503080889,
+      "extremityMaxMM": 0.0015452008402660354,
+      "unreachable": 0,
+      "angleMax": 63.90355040296278,
+      "crossMax": 823,
+      "crossSum": 18508,
+      "selfMax": [
+        426,
+        495
+      ]
+    },
+    {
+      "clip": "4679",
+      "n": 13,
+      "upperAvgMM": 58.95357314143789,
+      "upperMaxMM": 155.4566883178963,
+      "overallMaxMM": 155.4566883178963,
+      "forearmMaxMM": 97.53620503080889,
+      "extremityMaxMM": 0.0013918035541576883,
+      "unreachable": 0,
+      "angleMax": 66.73807890851808,
+      "crossMax": 670,
+      "crossSum": 5216,
+      "selfMax": [
+        362,
+        376
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "color": "blue",
+  "version": "v32",
+  "triangles": 3648,
+  "revision": "187",
+  "frames": 2821,
+  "edges": 5816,
+  "min": 0.30752865709502647,
+  "max": 2.7406429831132266,
+  "violations": 0,
+  "worst": {
+    "sample": 1420,
+    "edge": [
+      426,
+      643
+    ],
+    "ratio": 2.7406429831132266
+  },
+  "minimum": {
+    "sample": 1620,
+    "edge": [
+      426,
+      454
+    ],
+    "ratio": 0.30752865709502647
+  },
+  "coverage": "single-player synthetic hip animation; candidate edges relative to own frame 1"
+}

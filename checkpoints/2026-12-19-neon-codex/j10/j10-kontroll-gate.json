@@ -1,0 +1,109 @@
+{
+  "script": "07b_quality_gate_reference_bone_order.py",
+  "generated_utc": "2026-12-19T14:59:31.960375+00:00",
+  "input_blend": "C:\\Users\\Linus\\GrappleMap-Neon-Lab\\stage4-continuation-20261218\\v6\\exp_j10\\j10.blend",
+  "input_sha256": "fa2f41d31b4aca3ba43ee4e6bf35ac75a965317ff69162d90e406fcaec71db60",
+  "reference_blend": "C:\\Users\\Linus\\GrappleMap-Neon-Lab\\stage4-continuation-20261218\\baselines\\i4-reference\\i4-reference.blend",
+  "reference_sha256": "4faaeef20a56f2fb673261d3bc8de9eb13c417a821450319c8ee730a148ce507",
+  "verdict": "PASS",
+  "gates": {
+    "original_geometry_and_vertices_exact": true,
+    "all_42_bones_and_hierarchy_exact": true,
+    "weights_normalized_max_4_and_42_active": true,
+    "morph_combined_rest_delta_le_22mm": true,
+    "all_69_frames_30fps_evaluated": true,
+    "source_positions_3174": true,
+    "edge_ratios_0_18_to_3_25_zero_viol": true,
+    "volume_ratios_0_70_to_1_35_zero_viol": true,
+    "nonfinite_vertices_zero": true,
+    "skeletal_bone_anchors_644": true,
+    "deformed_skin_landmarks_644": true,
+    "close_pairs_176_bone_and_skin": true,
+    "branch_continuity_exact": true,
+    "temporal_continuity_and_no_antipodal_flips": true,
+    "no_new_self_or_cross_intersections": true,
+    "mobile_triangles_le_8000": true,
+    "glb_export_mandatory_pass": true,
+    "threejs_r187_mandatory_pass": true
+  },
+  "baseline_comparison": {
+    "weight_v3_edge_violations": 629,
+    "morph_v3_edge_violations": 716,
+    "candidate_edge_violations_total": 0,
+    "candidate_edge_violations_keyframes": 0,
+    "candidate_edge_violations_subframes": 0,
+    "delta_vs_weight_v3": -629,
+    "delta_vs_morph_v3": -716,
+    "strictly_improves_both_baselines": true
+  },
+  "metrics": {
+    "frames_evaluated": 69,
+    "max_vert_diff_vs_ref_local_m": 0.0,
+    "max_vert_diff_vs_ref_world_m": 0.0,
+    "max_bone_diff_vs_ref_m": 0.0,
+    "max_influences_per_vert": 4,
+    "max_weight_sum_err": 4.098e-08,
+    "max_single_shape_key_mm": 21.8001,
+    "max_combined_frame_morph_local_mm": 21.8009,
+    "max_combined_frame_morph_world_mm": 21.8009,
+    "source_max_m": 8.560065398421926e-08,
+    "bone_rms_mm": 0.837,
+    "bone_max_mm": 9.477,
+    "bone_pair_max_mm": 4.139,
+    "skin_rms_mm": 13.926,
+    "skin_max_mm": 40.957,
+    "skin_pair_max_mm": 16.259,
+    "max_consecutive_rot_deg": 25.3814,
+    "raw_fcurve_sign_flips": 0,
+    "mid_interval_antipodal_splits": 0,
+    "branch_mat_max": 0.0,
+    "branch_ori_deg": 6.361109362927035e-15,
+    "branch_vert_max_m": 0.0,
+    "edge_ratio_range": [
+      0.1875,
+      3.22799
+    ],
+    "volume_ratio_range": [
+      0.71473,
+      0.80027
+    ],
+    "volume_violations": 0,
+    "tris_per_clip": 4204,
+    "self_intersection_max_pairs": {
+      "1": 491,
+      "2": 503
+    },
+    "baseline_self_intersection_max_pairs": {
+      "1": 505,
+      "2": 522
+    },
+    "cross_player_max_pairs": 451,
+    "baseline_cross_player_max_pairs": 659
+  },
+  "external_checks": {
+    "glb": {
+      "status_pass": true,
+      "within_2_mib_budget": true,
+      "blend_sha256_match": true,
+      "three_clips_present": true,
+      "src_644_pass": true,
+      "bone_644_pass": true,
+      "skin_644_pass": true,
+      "pairs_176_pass": true,
+      "clips_integrity": true
+    },
+    "threejs_r187": {
+      "verdict_pass": true,
+      "three_revision_187": true,
+      "bytes_match_glb": true,
+      "src_644_pass": true,
+      "bone_pass": true,
+      "skin_pass": true,
+      "pairs_176": true,
+      "skinning_clean": true,
+      "branches_pass": true,
+      "clips_42_bones": true
+    }
+  },
+  "geometry_errors": []
+}

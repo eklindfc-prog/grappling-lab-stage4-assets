@@ -1,0 +1,18 @@
+{
+  "blue": {
+    "blender_vertices": 1845,
+    "web_vertices": 2170,
+    "blender_to_web_max_mm": 0.02211528772022575,
+    "web_to_blender_max_mm": 0.02211528772022575,
+    "blender_to_web_mean_mm": 0.0009518850965134992,
+    "web_to_blender_mean_mm": 0.0009618877942074671
+  },
+  "red": {
+    "blender_vertices": 1845,
+    "web_vertices": 2172,
+    "blender_to_web_max_mm": 0.03224990359740332,
+    "web_to_blender_max_mm": 0.03224990359740332,
+    "blender_to_web_mean_mm": 0.0006759353274745464,
+    "web_to_blender_mean_mm": 0.0006597653286118716
+  }
+}

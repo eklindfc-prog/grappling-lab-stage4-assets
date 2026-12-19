@@ -1,0 +1,169 @@
+{
+  "v30": {
+    "crossingsOutputFrames": {
+      "4607": 19,
+      "4626": 37,
+      "4679": 13
+    },
+    "jointsMaxMM": 225.08360514776808,
+    "jointDirectionsMaxDegrees": 74.61292502151676,
+    "extremitiesMaxMM": 0.0018792049580914547,
+    "branchWorldMatrixDeltaMax": {
+      "4626": 1.138448715209961e-05,
+      "4679": 1.1205673217773438e-05
+    },
+    "pairCountsOriginalTime": {
+      "self_pairs": [
+        739,
+        541
+      ],
+      "cross_pairs": 678
+    },
+    "singleFigureHipEdgeWarnings": {
+      "blue": 0,
+      "red": 102
+    },
+    "densePairCounts480Hz": {
+      "4607": {
+        "samples": 289,
+        "peaks": [
+          903,
+          353,
+          786
+        ],
+        "sums": [
+          153955,
+          68777,
+          146063
+        ]
+      },
+      "4626": {
+        "samples": 577,
+        "peaks": [
+          440,
+          550,
+          781
+        ],
+        "sums": [
+          152633,
+          192236,
+          283155
+        ]
+      },
+      "4679": {
+        "samples": 193,
+        "peaks": [
+          476,
+          435,
+          472
+        ],
+        "sums": [
+          50799,
+          57555,
+          65569
+        ]
+      }
+    },
+    "densePairMaxAll": [
+      903,
+      550,
+      786
+    ]
+  },
+  "v31": {
+    "crossingsOutputFrames": {
+      "4607": 19,
+      "4626": 37,
+      "4679": 13
+    },
+    "jointsMaxMM": 225.08360514776808,
+    "jointDirectionsMaxDegrees": 74.61292502151676,
+    "extremitiesMaxMM": 0.0018792049580914547,
+    "branchWorldMatrixDeltaMax": {
+      "4626": 1.138448715209961e-05,
+      "4679": 1.1205673217773438e-05
+    },
+    "pairCountsOriginalTime": {
+      "self_pairs": [
+        783,
+        539
+      ],
+      "cross_pairs": 775
+    },
+    "singleFigureHipEdgeWarnings": {
+      "blue": 0,
+      "red": 102
+    }
+  },
+  "v32": {
+    "crossingsOutputFrames": {
+      "4607": 19,
+      "4626": 37,
+      "4679": 13
+    },
+    "jointsMaxMM": 225.08360514776808,
+    "jointDirectionsMaxDegrees": 74.61292502151676,
+    "extremitiesMaxMM": 0.0018792049580914547,
+    "branchWorldMatrixDeltaMax": {
+      "4626": 1.138448715209961e-05,
+      "4679": 1.1205673217773438e-05
+    },
+    "pairCountsOriginalTime": {
+      "self_pairs": [
+        711,
+        495
+      ],
+      "cross_pairs": 722
+    },
+    "singleFigureHipEdgeWarnings": {
+      "blue": 0,
+      "red": 102
+    },
+    "densePairCounts480Hz": {
+      "4607": {
+        "samples": 289,
+        "peaks": [
+          899,
+          387,
+          741
+        ],
+        "sums": [
+          147023,
+          63989,
+          145075
+        ]
+      },
+      "4626": {
+        "samples": 577,
+        "peaks": [
+          415,
+          506,
+          799
+        ],
+        "sums": [
+          141900,
+          186123,
+          285195
+        ]
+      },
+      "4679": {
+        "samples": 193,
+        "peaks": [
+          486,
+          462,
+          547
+        ],
+        "sums": [
+          48566,
+          53618,
+          66875
+        ]
+      }
+    },
+    "densePairMaxAll": [
+      899,
+      506,
+      799
+    ]
+  }
+}
