@@ -21,6 +21,7 @@ import { summarizeVertexRecords, type RawVertexRecord } from './src/lib/labMetri
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = __dirname;
+const CHECKPOINT_DIR = path.resolve(ROOT_DIR, '..');
 const PORT = Number(process.env.PORT ?? 3000);
 const IS_PROD =
   process.argv.includes('--production') || process.env.NODE_ENV === 'production';
@@ -29,9 +30,34 @@ if (IS_PROD) {
 }
 
 const ALLOWED_REPO_ROOTS = new Set(['v6', 'male1591', 'playground-pack', 'renders', 'reports']);
+const ALLOWED_CHECKPOINT_ROOTS = new Set(['j10', 'diagnostik']);
+
+function resolveAssetBase(rootDir: string): string | null {
+  if (ALLOWED_CHECKPOINT_ROOTS.has(rootDir)) {
+    return path.resolve(CHECKPOINT_DIR, rootDir);
+  }
+  if (ALLOWED_REPO_ROOTS.has(rootDir)) {
+    return path.resolve(ROOT_DIR, rootDir);
+  }
+  return null;
+}
+
+function resolveRelPath(relPath: string): string {
+  const firstSegment = relPath.split('/')[0];
+  const base = ALLOWED_CHECKPOINT_ROOTS.has(firstSegment) ? CHECKPOINT_DIR : ROOT_DIR;
+  return path.join(base, relPath);
+}
+
+function existsSafe(relPath: string): boolean {
+  try {
+    return fs.existsSync(resolveRelPath(relPath));
+  } catch {
+    return false;
+  }
+}
 
 function readJsonSafe<T>(relPath: string): T | null {
-  const absPath = path.join(ROOT_DIR, relPath);
+  const absPath = resolveRelPath(relPath);
   try {
     if (!fs.existsSync(absPath)) return null;
     const raw = fs.readFileSync(absPath, 'utf-8');
@@ -42,7 +68,7 @@ function readJsonSafe<T>(relPath: string): T | null {
 }
 
 function fileSizeSafe(relPath: string): number {
-  const absPath = path.join(ROOT_DIR, relPath);
+  const absPath = resolveRelPath(relPath);
   try {
     return fs.statSync(absPath).size;
   } catch {
@@ -123,13 +149,22 @@ let cachedLabData: LabDataResponse | null = null;
 function buildLabData(): LabDataResponse {
   if (cachedLabData) return cachedLabData;
 
+  const hasV6J10 = existsSafe('v6/exp_j10/glb/skinned_pilot_4626_to_spider_web.glb');
+  const j10GlbDir = hasV6J10 ? 'v6/exp_j10/glb' : 'j10/glb';
+  const j10Gate = existsSafe('v6/exp_j10/j10-gate.json')
+    ? 'v6/exp_j10/j10-gate.json'
+    : 'j10/j10-kontroll-gate.json';
+  const j10Contact = existsSafe('v6/exp_j10/contact.json')
+    ? 'v6/exp_j10/contact.json'
+    : 'j10/contact.json';
+
   const candidates: Record<CandidateId, CandidateAssetBundle> = {
     exp_j10: buildCandidateBundle(
       'exp_j10',
       'V6 exp_j10 (18/18 Verified)',
       'Measured contact after shoulder and neck corrections · 60.6 vertices/frame, 44.18 mm peak, 7.07 mm mean.',
-      'v6/exp_j10/glb',
-      'v6/exp_j10/j10-gate.json',
+      j10GlbDir,
+      j10Gate,
       'v6/exp_j10/glb/runtime-native-480hz-volume-audit.json',
       'v6/exp_j10/glb/threejs_validation_report.json',
     ),
@@ -180,67 +215,133 @@ function buildLabData(): LabDataResponse {
     ),
   };
 
-  const male1591: Male1591AssetEntry[] = [
-    {
-      id: 'pareto_blue',
-      label: 'Male1591 Pareto · Blue',
-      variant: 'pareto',
-      color: 'blue',
-      url: '/repo-assets/male1591/pareto/blue/male1591_improve_contact_proxy.glb',
-      bytes: fileSizeSafe('male1591/pareto/blue/male1591_improve_contact_proxy.glb'),
-      report: readJsonSafe<Male1591FixReportRaw>('male1591/pareto/blue/contact_proxy_fix_report.json'),
-    },
-    {
-      id: 'pareto_red',
-      label: 'Male1591 Pareto · Red',
-      variant: 'pareto',
-      color: 'red',
-      url: '/repo-assets/male1591/pareto/red/male1591_improve_contact_proxy.glb',
-      bytes: fileSizeSafe('male1591/pareto/red/male1591_improve_contact_proxy.glb'),
-      report: readJsonSafe<Male1591FixReportRaw>('male1591/pareto/red/contact_proxy_fix_report.json'),
-    },
-    {
-      id: 'fixed_blue',
-      label: 'Male1591 Lexicographic · Blue',
-      variant: 'fixed',
-      color: 'blue',
-      url: '/repo-assets/male1591/fixed/blue/male1591_improve_contact_proxy.glb',
-      bytes: fileSizeSafe('male1591/fixed/blue/male1591_improve_contact_proxy.glb'),
-      report: readJsonSafe<Male1591FixReportRaw>('male1591/fixed/blue/contact_proxy_fix_report.json'),
-    },
-    {
-      id: 'fixed_red',
-      label: 'Male1591 Lexicographic · Red',
-      variant: 'fixed',
-      color: 'red',
-      url: '/repo-assets/male1591/fixed/red/male1591_improve_contact_proxy.glb',
-      bytes: fileSizeSafe('male1591/fixed/red/male1591_improve_contact_proxy.glb'),
-      report: readJsonSafe<Male1591FixReportRaw>('male1591/fixed/red/contact_proxy_fix_report.json'),
-    },
-    {
-      id: 'input_blue',
-      label: 'Male1591 Baseline · Blue',
-      variant: 'input',
-      color: 'blue',
-      url: '/repo-assets/male1591/input/blue/male1591_improve_candidate.glb',
-      bytes: fileSizeSafe('male1591/input/blue/male1591_improve_candidate.glb'),
-      report: null,
-    },
-    {
-      id: 'input_red',
-      label: 'Male1591 Baseline · Red',
-      variant: 'input',
-      color: 'red',
-      url: '/repo-assets/male1591/input/red/male1591_improve_candidate.glb',
-      bytes: fileSizeSafe('male1591/input/red/male1591_improve_candidate.glb'),
-      report: null,
-    },
-  ];
+  const hasMale1591 = existsSafe('male1591/pareto/blue/male1591_improve_contact_proxy.glb');
+  const male1591: Male1591AssetEntry[] = hasMale1591
+    ? [
+        {
+          id: 'pareto_blue',
+          label: 'Male1591 Pareto · Blue',
+          variant: 'pareto',
+          color: 'blue',
+          url: '/repo-assets/male1591/pareto/blue/male1591_improve_contact_proxy.glb',
+          bytes: fileSizeSafe('male1591/pareto/blue/male1591_improve_contact_proxy.glb'),
+          report: readJsonSafe<Male1591FixReportRaw>('male1591/pareto/blue/contact_proxy_fix_report.json'),
+        },
+        {
+          id: 'pareto_red',
+          label: 'Male1591 Pareto · Red',
+          variant: 'pareto',
+          color: 'red',
+          url: '/repo-assets/male1591/pareto/red/male1591_improve_contact_proxy.glb',
+          bytes: fileSizeSafe('male1591/pareto/red/male1591_improve_contact_proxy.glb'),
+          report: readJsonSafe<Male1591FixReportRaw>('male1591/pareto/red/contact_proxy_fix_report.json'),
+        },
+        {
+          id: 'fixed_blue',
+          label: 'Male1591 Lexicographic · Blue',
+          variant: 'fixed',
+          color: 'blue',
+          url: '/repo-assets/male1591/fixed/blue/male1591_improve_contact_proxy.glb',
+          bytes: fileSizeSafe('male1591/fixed/blue/male1591_improve_contact_proxy.glb'),
+          report: readJsonSafe<Male1591FixReportRaw>('male1591/fixed/blue/contact_proxy_fix_report.json'),
+        },
+        {
+          id: 'fixed_red',
+          label: 'Male1591 Lexicographic · Red',
+          variant: 'fixed',
+          color: 'red',
+          url: '/repo-assets/male1591/fixed/red/male1591_improve_contact_proxy.glb',
+          bytes: fileSizeSafe('male1591/fixed/red/male1591_improve_contact_proxy.glb'),
+          report: readJsonSafe<Male1591FixReportRaw>('male1591/fixed/red/contact_proxy_fix_report.json'),
+        },
+        {
+          id: 'input_blue',
+          label: 'Male1591 Baseline · Blue',
+          variant: 'input',
+          color: 'blue',
+          url: '/repo-assets/male1591/input/blue/male1591_improve_candidate.glb',
+          bytes: fileSizeSafe('male1591/input/blue/male1591_improve_candidate.glb'),
+          report: null,
+        },
+        {
+          id: 'input_red',
+          label: 'Male1591 Baseline · Red',
+          variant: 'input',
+          color: 'red',
+          url: '/repo-assets/male1591/input/red/male1591_improve_candidate.glb',
+          bytes: fileSizeSafe('male1591/input/red/male1591_improve_candidate.glb'),
+          report: null,
+        },
+      ]
+    : [
+        {
+          id: 'pareto_blue',
+          label: 'Neck v32 Reduced (diag) · Blue',
+          variant: 'pareto',
+          color: 'blue',
+          url: '/repo-assets/diagnostik/blue-neck-v32-reduced.glb',
+          bytes: fileSizeSafe('diagnostik/blue-neck-v32-reduced.glb'),
+          report: null,
+        },
+        {
+          id: 'pareto_red',
+          label: 'Neck v32 Reduced (diag) · Red',
+          variant: 'pareto',
+          color: 'red',
+          url: '/repo-assets/diagnostik/red-neck-v32-reduced.glb',
+          bytes: fileSizeSafe('diagnostik/red-neck-v32-reduced.glb'),
+          report: null,
+        },
+        {
+          id: 'fixed_blue',
+          label: 'Neck v31 Reduced (diag) · Blue',
+          variant: 'fixed',
+          color: 'blue',
+          url: '/repo-assets/diagnostik/blue-neck-v31-reduced.glb',
+          bytes: fileSizeSafe('diagnostik/blue-neck-v31-reduced.glb'),
+          report: null,
+        },
+        {
+          id: 'fixed_red',
+          label: 'Neck v31 Reduced (diag) · Red',
+          variant: 'fixed',
+          color: 'red',
+          url: '/repo-assets/diagnostik/red-neck-v31-reduced.glb',
+          bytes: fileSizeSafe('diagnostik/red-neck-v31-reduced.glb'),
+          report: null,
+        },
+        {
+          id: 'input_blue',
+          label: 'Neck v30 Reduced (diag) · Blue',
+          variant: 'input',
+          color: 'blue',
+          url: '/repo-assets/diagnostik/blue-neck-v30-reduced.glb',
+          bytes: fileSizeSafe('diagnostik/blue-neck-v30-reduced.glb'),
+          report: null,
+        },
+        {
+          id: 'input_red',
+          label: 'Neck v30 Reduced (diag) · Red',
+          variant: 'input',
+          color: 'red',
+          url: '/repo-assets/diagnostik/red-neck-v30-reduced.glb',
+          bytes: fileSizeSafe('diagnostik/red-neck-v30-reduced.glb'),
+          report: null,
+        },
+      ];
 
   const p1Raw = readJsonSafe<RawVertexRecord[]>('playground-pack/P1_vertices.json');
   const p2Raw = readJsonSafe<RawVertexRecord[]>('playground-pack/P2_vertices.json');
 
   const renderSheets: RenderSheetEntry[] = [
+    {
+      id: 'retarget_v32_frame19',
+      title: 'v32 Retarget Diagnostic (4626 · Frame 19)',
+      subtitle: 'Chromium Three.js r187 parity verification frame (~0.022 mm blue, ~0.032 mm red vs Blender)',
+      category: 'V6 Comparison',
+      url: '/repo-assets/diagnostik/retarget-browser-clean-frame19.png',
+      bytes: fileSizeSafe('diagnostik/retarget-browser-clean-frame19.png'),
+    },
     {
       id: 'v6_j10',
       title: 'V6 exp_j10 shoulder review',
@@ -312,13 +413,13 @@ function buildLabData(): LabDataResponse {
     male1591,
     contactBaseline: readJsonSafe<ContactReportRaw>('v6/exp_h/contact-baseline.json'),
     contactH5: readJsonSafe<ContactReportRaw>('v6/exp_h/contact-h5.json'),
-    contactJ10: readJsonSafe<ContactReportRaw>('v6/exp_j10/contact.json'),
+    contactJ10: readJsonSafe<ContactReportRaw>(j10Contact),
     contactI4: readJsonSafe<ContactReportRaw>('v6/exp_i4/contact-i4.json'),
     vertexSummaries: {
       P1: p1Raw ? summarizeVertexRecords('P1', p1Raw, 8) : null,
       P2: p2Raw ? summarizeVertexRecords('P2', p2Raw, 8) : null,
     },
-    renderSheets,
+    renderSheets: renderSheets.filter((sheet) => sheet.bytes > 0),
   };
 
   return cachedLabData;
@@ -413,13 +514,13 @@ async function startServer(): Promise<void> {
 
   app.use('/repo-assets/:rootDir', (req, res) => {
     const rootDir = req.params.rootDir;
-    if (!ALLOWED_REPO_ROOTS.has(rootDir)) {
+    const baseDir = resolveAssetBase(rootDir);
+    if (!baseDir) {
       res.status(403).json({ error: 'Forbidden asset directory' });
       return;
     }
 
     const wildcardPath = decodeURIComponent(req.path.replace(/^\/+/, ''));
-    const baseDir = path.resolve(ROOT_DIR, rootDir);
     const resolvedTarget = path.resolve(baseDir, wildcardPath);
 
     if (!resolvedTarget.startsWith(baseDir + path.sep)) {
@@ -447,7 +548,7 @@ async function startServer(): Promise<void> {
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false },
+      server: { middlewareMode: true, hmr: false, allowedHosts: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);

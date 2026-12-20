@@ -1,0 +1,16 @@
+{
+  "name": "grappling-lab-stage4-assets",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "checkpoints/2026-12-19-neon-codex/webbunderlag"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=grappling-lab-3d",
+    "build": "npm run build --workspace=grappling-lab-3d",
+    "start": "npm run start --workspace=grappling-lab-3d",
+    "lint": "npm run lint --workspace=grappling-lab-3d",
+    "test": "npm run test --workspace=grappling-lab-3d"
+  }
+}
